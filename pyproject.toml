@@ -1,0 +1,32 @@
+[tool.poetry]
+name = "crm-desktop"
+version = "0.1.0"
+description = "CRM de gestión local de datos optimizado para distribución masiva."
+authors = ["Tu Nombre <tu@email.com>"]
+readme = "README.md"
+packages = [{include = "crm_desktop", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+# Dependencias de producción
+cryptography = "41.0.3"  # Librería crítica para la seguridad de datos
+pydantic = "^2.5"        # Validación de datos del CRM
+
+[tool.poetry.group.dev.dependencies]
+# Dependencias de desarrollo (no van al cliente final)
+ruff = "^0.2.0"          # Linter y Formateador ultra rápido (reemplaza a flake8 y black)
+pytest = "^8.0.0"        # Pruebas unitarias de conectividad
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+# Configuración de Calidad de Código (Ruff)
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+select = ["E", "F", "I", "W"] # Errores, Fallos, Orden de Imports, Advertencias
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
